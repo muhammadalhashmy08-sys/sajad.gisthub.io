@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>Secure Text Cipher | Sajjad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- خلفية Glassmorphism -->
+<div class="glass-bg">
+  <span>crypto.subtle.encrypt()</span>
+  <span>AES-GCM • Secure Mode</span>
+  <span>Encryption Enabled</span>
+  <span>Secure System</span>
+</div>
+
+<div class="main-container">
+
+  <h1>🔐 نظام تشفير النصوص</h1>
+  <p class="subtitle">احمي رسائلك بأسلوب ذكي، سريع وآمن ✨</p>
+
+  <div class="panel password-panel">
+    <h2>🔑 كلمة السر</h2>
+    <input type="password" id="password" placeholder="أدخل كلمة السر">
+  </div>
+
+  <div class="panels">
+    <!-- التشفير -->
+    <div class="panel">
+      <h2>🔒 تشفير النص</h2>
+      <textarea id="encryptInput" placeholder="اكتب النص هنا..."></textarea>
+      <button class="primary" onclick="encryptText()">تشفير</button>
+      <textarea id="encryptOutput" placeholder="النص المشفّر يظهر هنا..." readonly></textarea>
+      <button class="copy-btn" onclick="copyEncrypted()">📋 نسخ الشفرة</button>
+    </div>
+
+    <!-- فك التشفير -->
+    <div class="panel">
+      <h2>🔓 فك التشفير</h2>
+      <textarea id="decryptInput" placeholder="الصق الشفرة هنا..."></textarea>
+      <button class="secondary" onclick="decryptText()">فك التشفير</button>
+      <textarea id="decryptOutput" placeholder="النص الأصلي يظهر هنا..." readonly></textarea>
+    </div>
+  </div>
+
+  <p class="footer">© Secure Text Cipher 2026</p>
+</div>
+
+<!-- نافذة الجهاز -->
+<div id="deviceModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h2 id="deviceTitle"></h2>
+    <p id="deviceText"></p>
+    <button onclick="closeModal()">متابعة</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

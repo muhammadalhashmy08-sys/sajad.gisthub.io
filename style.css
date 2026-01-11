@@ -1,0 +1,233 @@
+/* عام */
+* {
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+  transition: 0.3s ease;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, #0b0d10, #050608);
+  color: #eaeaea;
+  overflow-x: hidden;
+}
+
+/* خلفية Glassmorphism */
+.glass-bg {
+  position: fixed;
+  inset: 0;
+  color: rgba(255,255,255,0.05);
+  font-family: monospace;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* الحاوية الرئيسية */
+.main-container {
+  position: relative;
+  z-index: 1;
+  width: 95%;
+  max-width: 1000px;
+  background: rgba(15,17,21,0.85);
+  backdrop-filter: blur(12px);
+  padding: 32px;
+  border-radius: 22px;
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.7),
+    inset 0 0 0 1px rgba(255,255,255,0.04);
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+
+/* العنوان */
+h1 {
+  color: #f04444;
+  font-weight: 800;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  color: #9ca3af;
+  font-size: 14px;
+  margin-bottom: 26px;
+}
+
+/* الحقول */
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.panel {
+  background: rgba(10,12,15,0.85);
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.4);
+}
+
+/* العناوين داخل اللوحة */
+.panel h2 {
+  margin-bottom: 14px;
+  color: #f87171;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Textarea & Input */
+textarea,
+input[type="password"] {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #1f2933;
+  background: rgba(2,2,4,0.8);
+  color: #f9fafb;
+  margin-bottom: 12px;
+  resize: none;
+  font-size: 14px;
+}
+
+input[type="password"] {
+  min-height: auto;
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: #6b7280;
+}
+
+textarea:focus,
+input:focus {
+  outline: none;
+  border-color: #f04444;
+  box-shadow: 0 0 0 2px rgba(240,68,68,0.15);
+}
+
+/* الأزرار */
+button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 14px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: 0.25s ease;
+}
+
+/* زر رئيسي */
+.primary {
+  background: linear-gradient(135deg, #f04444, #b91c1c);
+  color: #fff;
+}
+
+.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(240,68,68,0.35);
+}
+
+/* زر ثانوي */
+.secondary {
+  background: rgba(17,19,24,0.9);
+  border: 1px solid #2a2f3a;
+  color: #e5e7eb;
+}
+
+.secondary:hover {
+  background: rgba(22,25,34,0.95);
+}
+
+/* نسخ */
+.copy-btn {
+  background: rgba(15,17,21,0.85);
+  border: 1px solid #2a2f3a;
+  color: #d1d5db;
+}
+
+.copy-btn:hover {
+  background: rgba(21,24,34,0.95);
+}
+
+/* الفوتر */
+.footer {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* موبايل */
+@media (max-width: 800px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Modal نافذة الجهاز */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: rgba(15,17,21,0.95);
+  color: #fff;
+  padding: 26px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.8),
+    inset 0 0 0 1px rgba(255,255,255,0.05);
+  animation: pop 0.35s ease;
+}
+
+.modal-content h2 {
+  margin-bottom: 10px;
+  color: #f87171;
+  font-weight: 800;
+}
+
+.modal-content p {
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+.modal-content button {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #f04444, #b91c1c);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@keyframes pop {
+  from {transform: scale(0.7); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(15px);}
+  to {opacity: 1; transform: translateY(0);}
+}
